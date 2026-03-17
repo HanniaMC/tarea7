@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Activity</title>
+</head>
+<body>
+    <h1>Create Activity</h1>
+
+    @if($errors->any())
+        <ul>
+            @foreach($errors->all() as $error)
+                <li>{{ $error }}</li>
+            @endforeach
+        </ul>
+    @endif
+
+    <form action="{{ route('activities.store') }}" method="POST">
+        @csrf
+
+        <label>Subject:</label><br>
+        <select name="subject_id">
+            @foreach($subjects as $subject)
+                <option value="{{ $subject->id }}">{{ $subject->name }}</option>
+            @endforeach
+        </select><br><br>
+
+        <label>Type:</label><br>
+        <input type="text" name="type"><br><br>
+
+        <label>Grade:</label><br>
+        <input type="number" step="0.01" name="grade"><br><br>
+
+        <label>Date:</label><br>
+        <input type="date" name="date"><br><br>
+
+        <label>Notes:</label><br>
+        <textarea name="notes"></textarea><br><br>
+
+        <button type="submit">Save</button>
+    </form>
+
+    <br>
+    <a href="{{ route('subjects.index') }}">Back</a>
+</body>
+</html>
